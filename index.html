@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodTraQ 360 — прослеживаемость партий, ХАССП и учет для пищевых производств</title>
+<meta name="description" content="Облачная система сквозной прослеживаемости партий, ХАССП и управленческого учета для пищевых производств. Отчет по партии для аудита торговой сети.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="FoodTraQ 360 — прослеживаемость партий, ХАССП и учет для пищевых производств">
+<meta property="og:description" content="Пройдите аудит торговой сети с первого раза и наведите порядок в учете цеха">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "FoodTraQ 360",
+  "jobTitle": "система прослеживаемости, ХАССП и управленческого учёта для пищевых производств"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Golos+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+:root {
+  --шрифт-заголовков: Oswald, 'Arial Narrow', sans-serif;  --свой-шрифт-рукописный: 'Marck Script', cursive;
+  --свой-цвет-клюква: #A0273A;  --свой-цвет-клюква-тёмная: #861F30;  --свой-цвет-корка-тёмная: #8F5419;
+  --шрифт-текста: 'Golos Text', -apple-system, 'Segoe UI', sans-serif;
+  --цвет-фон: #F6F2EA;  --цвет-фон-2: #EEE7DA;  --цвет-фон-карточки: #FBF8F2;
+  --цвет-текст: #2C211A;  --цвет-текст-мягкий: #5C5048;  --цвет-текст-тихий: #9A8E83;
+  --цвет-акцент: #183B57;  --цвет-акцент-тёмный: #10263A;  --цвет-акцент-яркий: #2E5978;  --цвет-акцент-глубже: #1F4867;  --цвет-акцент-маркер: #B9722F;
+  --цвет-на-акценте: #F6F2EA;  --цвет-линия: #D9CFBF;
+  --цвет-кнопки: #A0273A;  --цвет-кнопки-навёл: #861F30;  --цвет-на-кнопке: #F6F2EA;
+  --цвет-тёмный-фон: #10263A;  --цвет-тёмный-фон-2: #183B57;  --цвет-тёмный-текст: #F6F2EA;  --цвет-тёмный-фон-3: #0C1F30;  --цвет-тёмный-фон-4: #0E2335;
+  --цвет-тёплый: #B9722F;  --цвет-тёплый-мягкий: #E7D7BF;
+  --цвет-стекло: color-mix(in srgb, #10263A 86%, transparent);
+  --тень: 0 12px 34px color-mix(in srgb, #10263A 6%, transparent);
+  --тень-чип: 0 10px 30px color-mix(in srgb, #10263A 12%, transparent);
+  --тень-глубокая: 0 24px 60px color-mix(in srgb, #10263A 35%, transparent);
+  --тень-спутник: 0 30px 60px color-mix(in srgb, #10263A 70%, transparent);
+  --тень-плиты: 0 40px 100px color-mix(in srgb, #10263A 70%, transparent);
+  --кегль-h1: 34px;  --кегль-h2: clamp(29px, 3.7vw, 50px);
+  --кегль-текст: clamp(17px, 1.2vw, 18px);  --кегль-лид: clamp(17px, 1.35vw, 20px);
+  --кегль-мелкий: 15px;  --кегль-кикер: clamp(14px, 1.1vw, 15px);
+  --кегль-цифра: 30px;  --разрядка-кикера: .03em;
+  --отступ-секции: clamp(56px, 8vw, 108px);  --отступ-блока: clamp(16px, 2vw, 28px);
+  --отступ-секции-тихо: clamp(44px, 6.4vw, 86px);  --отступ-секции-громко: clamp(64px, 9.4vw, 126px);
+  --ширина: 1160px;  --ширина-колонки: 560px;  --радиус: 16px;  --радиус-малый: 8px;
+  --радиус-карточки: 18px;  --радиус-плитки: 22px;  --радиус-телефон: 34px;  --кнопка-радиус: 14px;
+  --радиус-модуля: 16px;  --нить: 2px;
+  --плавность: cubic-bezier(.2, .7, .2, 1);  --длительность: .25s;
+  --цвет-тёплый-тёмный: #9D6028;
+}
+@media (min-width: 900px) {
+  :root { --кегль-h1: clamp(38px, min(5vw, 8.4vh), 72px); }
+}
+:root, .светлый { --цвет-кнопки: #183B57; --цвет-на-кнопке: #F6F2EA; --цвет-кнопки-навёл: var(--цвет-акцент-тёмный); }
+.тёмный { --цвет-кнопки: #E7D7BF; --цвет-на-кнопке: #10263A; --цвет-кнопки-навёл: #F2EADD; }
+
+</style>
+<script>
+(function () {
+  var ЭТАЛОН = 0.535;                  // очко Open Sans — текстовой гарнитуры утверждённых макетов
+  var ПОТОЛОК = 1.2, МЁРТВАЯ = 0.02;   // выше потолка расползается раскладка; ближе к единице не трогаем вовсе
+  var КОМПЬЮТЕР = "(min-width: 900px)";
+  var ТОКЕНЫ = ["--кегль-текст", "--кегль-лид", "--кегль-мелкий", "--кегль-кикер"];
+  var корень = document.documentElement;
+  var холст = document.createElement("canvas").getContext("2d");
+  var ждём = 0;
+
+  function мера(буква) { var м = холст.measureText(буква); return (м && м.actualBoundingBoxAscent) || 0; }
+
+  function применить() {
+    ждём = 0;
+    if (!холст) { return; }
+
+    for (var i = 0; i < ТОКЕНЫ.length; i++) { корень.style.removeProperty(ТОКЕНЫ[i]); }
+    var стиль = getComputedStyle(корень), стек = стиль.getPropertyValue("--шрифт-текста").trim();
+    if (!стек) { return; }
+    холст.font = "400 100px " + стек;
+
+    var очко = Math.max(мера("х"), мера("x")) / 100;
+    if (!(очко > 0)) { return; }
+    var k = Math.round(Math.min(ПОТОЛОК, Math.max(1, ЭТАЛОН / очко)) * 1000) / 1000;
+    if (k - 1 < МЁРТВАЯ || !matchMedia(КОМПЬЮТЕР).matches) { k = 1; }
+    корень.setAttribute("data-очко", очко.toFixed(3));      // чтобы проверка могла сказать числа вслух
+    корень.setAttribute("data-поправка", k.toFixed(3));
+    if (k === 1) { return; }
+    for (i = 0; i < ТОКЕНЫ.length; i++) {
+      var было = стиль.getPropertyValue(ТОКЕНЫ[i]).trim();
+      if (было) { корень.style.setProperty(ТОКЕНЫ[i], "calc((" + было + ") * " + k + ")"); }
+    }
+  }
+
+  применить();
+
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(применить); }
+
+  addEventListener("resize", function () { ждём = ждём || requestAnimationFrame(применить); });
+})();
+</script>
+</head>
+<body class="с-липкой-кнопкой">
+<section class="блок блок--первый-экран светлый" id="экран-01" data-тип="первый-экран" data-вёрстка="своя"><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-фон-2, var(--цвет-фон))"></div>
+<div class="фт-сцена">
+  <div class="фт-слово">
+    <figure class="фото фт-знак"><img src="img/logo-svetlyy.svg" width="769" height="160" alt="FoodTraQ 360"></figure>
+    <h1>Пройдите аудит торговой сети с первого раза <span class="фт-рука">и наведите порядок в учете производства</span></h1>
+    <p class="лид">FoodTraQ 360 — облачная система сквозной прослеживаемости партий, ХАССП и управленческого учета для пищевых производств. Объединяем работу персонала в цеху, журналы ККТ и реальную себестоимость в одном окне.</p>
+    <div class="фт-дело первый-экран__действие">
+      <div><a class="кнопка кнопка--главная" href="#экран-контакты">Записаться на демонстрацию системы</a><p>Покажем на реальном примере за 20 минут</p></div>
+      <div><button type="button" class="кнопка кнопка--контур" id="фт-пример">Скачать пример отчета по партии для аудита сети</button></div>
+    </div>
+  </div>
+</div>
+<div class="фт-стенд фт-стенд--пк">
+  <figure class="фото фт-фото"><img src="img/fon-kompyuter.webp" width="1586" height="992" alt="Ноутбук и телефон на столе у окна в цех" fetchpriority="high"></figure>
+  <figure class="фото фт-экран фт-экран--ноут"><img src="img/ekran-partiya.webp" width="1240" height="765" alt="Прослеживаемость партии готовой продукции в FoodTraQ 360: сырье, партии, сроки и стоимость, данные учебные"></figure>
+  <figure class="фото фт-экран фт-экран--трубка"><img src="img/ekran-priemka.webp" width="480" height="1129" alt="Приемка сырья на телефоне: цена и показатели качества, данные учебные"></figure>
+  <svg class="фт-стрелка" viewBox="0 0 120 70" aria-hidden="true"><path d="M112 66 C104 22 58 4 14 30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M30 14 L10 33 L34 42" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="фт-ярлык фт-ярлык--запись">Одна запись в цеху</span>
+  <div class="фт-доход"><span class="фт-ярлык">Сколько заработали на каждом продукте</span><figure class="фото фт-лист"><img src="img/ekran-zarabotok.webp" width="1100" height="330" alt="Сколько заработали на каждом продукте: выручка, себестоимость, логистика и маржа, данные учебные"></figure></div>
+</div>
+<div class="фт-стенд фт-стенд--тел">
+  <div class="фт-витрина">
+    <figure class="фото фт-фото"><img src="img/fon-telefon.webp" width="900" height="1125" alt="Телефон на подставке на светлом столе"></figure>
+    <figure class="фото фт-экран фт-экран--трубка"><img src="img/ekran-priemka.webp" width="480" height="1129" alt="Приемка сырья на телефоне: цена и показатели качества, данные учебные"></figure>
+  </div>
+  <div class="фт-доход"><span class="фт-ярлык">Сколько заработали на каждом продукте</span><figure class="фото фт-лист"><img src="img/ekran-zarabotok-telefon.webp" width="760" height="339" alt="Сколько заработали на каждом продукте, данные учебные"></figure></div>
+</div>
+<dialog id="фт-окно-примера" aria-labelledby="фт-окно-имя">
+  <button type="button" class="фт-закрыть" aria-label="Закрыть">✕</button>
+  <form method="dialog">
+    <p class="фт-имя" id="фт-окно-имя">Пример отчета по партии для аудита сети</p>
+    <p>Оставьте почту или телефон — и файл PDF сразу откроется.</p>
+    <label>Почта или телефон<input name="контакт" required autocomplete="email"></label>
+    <button type="submit" class="кнопка">Скачать пример</button>
+    <p>Черновик сайта: контакт пока никуда не отправляется.</p>
+  </form>
+</dialog>
+<script>
+(function () {
+  var окно = document.getElementById("фт-окно-примера");
+  document.getElementById("фт-пример").addEventListener("click", function () { окно.showModal(); });
+  окно.querySelector(".фт-закрыть").addEventListener("click", function () { окно.close(); });
+  окно.addEventListener("click", function (е) { if (е.target === окно) { окно.close(); } });
+  окно.querySelector("form").addEventListener("submit", function () { window.open("img/primer-otcheta-po-partii.pdf", "_blank"); });
+})();
+</script>
+</section>
+<section class="блок блок--боль светлый второй" id="экран-02" data-тип="боль" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-фон)"></div><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-фон)"></div>
+<div class="блок__внутри">
+  <div class="фт-верх">
+    <figure class="фото фт-ночь"><img src="img/noch-pered-auditom.webp" width="1586" height="992" alt="Стол с журналами и папками поздно вечером" loading="lazy" decoding="async"><h2>Знакомая ситуация перед проверкой или закрытием месяца?</h2></figure>
+  </div>
+  <ul class="фт-листы">
+    <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 7v5l3.5 2"/>
+</svg><h3>Аврал перед аудитом ритейла</h3><p>Аудитор сети просит за&nbsp;2&nbsp;часа поднять всю цепочку по конкретной партии, а сотрудники судорожно ищут бумажные журналы и сверяют накладные вручную.</p></li>
+    <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z"/>
+  <path d="M14.5 6.5l3 3"/>
+</svg><h3>Двойной ввод данных</h3><p>В цеху пишут на бумаге, а потом бухгалтер или оператор часами переносит это в таблицы или 1С. Данные расходятся.</p></li>
+    <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+  <circle cx="12" cy="12" r="3"/>
+</svg><h3>«Слепые» зоны в себестоимости</h3><p>Непонятно, сколько сырья реально ушло в замес, где произошел перерасход или списание, а какая партия сработала в минус.</p></li>
+    <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>
+</svg><h3>Человеческий фактор в ХАССП</h3><p>Температурные журналы заполняются «задним числом» в конце смены, а при отклонениях никто не фиксирует корректирующие действия.</p></li>
+  </ul>
+</div>
+</section>
+<section class="блок блок--программа светлый" id="экран-03" data-тип="программа" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-фон-2, var(--цвет-фон))"></div><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-тёмный-фон)"></div>
+<div class="блок__внутри">
+  <h2>Единый цифровой след от&nbsp;приемки сырья до отгрузки в сеть</h2>
+  <ol class="фт-след">
+    <li class="фт-шаг">
+      <span class="фт-номер" aria-hidden="true">1</span>
+      <div class="фт-шаг__слово"><h3>Приемка сырья <small>в 3 клика со смартфона</small></h3><p>Кладовщик сканирует штрихкод, делает фото этикетки поставщика и вносит температуру. Партия сразу встает на&nbsp;складской учет и получает цифровой паспорт.</p></div>
+      <div class="фт-шаг__вид" aria-hidden="true">
+        <div class="фт-тройка"><span class="фт-клетка"><span class="фт-штрих"></span>Штрихкод</span><span class="фт-клетка"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="7" width="18" height="13" rx="2"/>
+  <circle cx="12" cy="13" r="3.5"/>
+  <path d="M8 7l1.5-3h5L16 7"/>
+</svg>Фото этикетки</span><span class="фт-клетка"><strong>+18&nbsp;°C</strong>Температура</span></div>
+        <span class="фт-ряд фт-ряд--итог">Цифровой паспорт <i>Партия №14</i></span>
+      </div>
+    </li>
+    <li class="фт-шаг">
+      <span class="фт-номер" aria-hidden="true">2</span>
+      <div class="фт-шаг__слово"><h3>Производство и контроль ККТ</h3><p>Пекарь или оператор выбирает рецептуру. Система сама списывает сырье по партии, напоминает о замерах температур (выпечка, охлаждение) и не дает закрыть смену без фиксации отклонений.</p></div>
+      <div class="фт-шаг__вид" aria-hidden="true">
+        <span class="фт-ряд">Выпечка <i>214&nbsp;°C · норма</i></span>
+        <span class="фт-ряд фт-ряд--беда">Охлаждение <i>31&nbsp;°C · отклонение</i></span>
+        <span class="фт-ряд фт-ряд--замок"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="5" y="11" width="14" height="10" rx="2"/>
+  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+</svg>Закрыть смену</span>
+      </div>
+    </li>
+    <li class="фт-шаг">
+      <span class="фт-номер" aria-hidden="true">3</span>
+      <div class="фт-шаг__слово"><h3>Маркировка и отгрузка</h3><p>Система автоматически рассчитывает срок годности, печатает этикетку со штрихкодом и привязывает готовую партию к конкретной отгрузке в торговую сеть.</p></div>
+      <div class="фт-шаг__вид" aria-hidden="true">
+        <div class="фт-ярлык"><span><strong>Сухари сливочные 300&nbsp;г</strong>Партия №82<br>Изготовлено 10.12.2026<br>Годен до 10.06.2027</span><span class="фт-штрих"></span></div>
+        <span class="фт-ряд фт-ряд--итог"><span>Партия №82</span> <i>Отгрузка в сеть</i></span>
+      </div>
+    </li>
+    <li class="фт-шаг">
+      <span class="фт-номер" aria-hidden="true">4</span>
+      <div class="фт-шаг__слово"><h3>Управленческий учет и аналитика</h3><p>Собственник в реальном времени видит остатки сырья по партиям, фактическую себестоимость каждого выпуска и статус готовности цеха к проверкам.</p></div>
+      <div class="фт-шаг__вид" aria-hidden="true">
+        <span class="фт-ряд">Мука №15 <span class="фт-полоса" style="--доля: 50%"></span> <i>500&nbsp;кг</i></span>
+        <span class="фт-ряд">Сахар №11 <span class="фт-полоса" style="--доля: 74%"></span> <i>370&nbsp;кг</i></span>
+        <span class="фт-ряд">Себестоимость выпуска №82 <i>18&nbsp;₽ / пачка</i></span>
+        <span class="фт-ряд фт-ряд--итог">Готовность к проверке <i>журналы&nbsp;✓</i></span>
+      </div>
+    </li>
+  </ol>
+  <p class="фт-сноска">Номера партий, даты и цифры на карточках учебные.</p>
+</div>
+</section>
+<section class="блок блок--решение блок--громко тёмный" id="экран-04" data-тип="решение" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-фон)"></div><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-фон)"></div>
+<div class="блок__внутри">
+  <div class="фт-верх">
+    <h2>Отчет по прослеживаемости партии за <em>10 секунд</em> вместо 4 часов</h2>
+    <p>Введите номер любой партии сырья или готовой продукции. FoodTraQ 360 мгновенно сформирует единое PDF-досье для аудитора сети: от накладной поставщика и фото маркировки до журналов температур, санитарии смены и ТТН на отгрузку.</p>
+  </div>
+  <div class="фт-пульт">
+    <form class="фт-ввод" id="фт-поиск">
+      <label>Номер партии<input id="фт-номер-партии" value="№82" autocomplete="off" inputmode="text"></label>
+      <button type="submit" class="кнопка">Собрать досье</button>
+      <p class="фт-ответ" id="фт-ответ" role="status">Попробуйте номера 14 и 82 или нажмите на любое звено цепочки.</p>
+    </form>
+    <div class="фт-граф готов" id="фт-граф">
+      <div class="фт-звено">
+        <button type="button" class="фт-нода" data-звено="0" aria-pressed="false"><b>Сырье №14</b>Мука пшеничная, 250&nbsp;кг<br>принята 08.12.2026</button>
+        <ul class="фт-бумаги"><li class="есть"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 3h7l5 5v13H7z"/>
+  <path d="M14 3v5h5M10 13h5M10 17h5"/>
+</svg>Накладная поставщика</li><li class="есть"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="7" width="18" height="13" rx="2"/>
+  <circle cx="12" cy="13" r="3.5"/>
+  <path d="M8 7l1.5-3h5L16 7"/>
+</svg>Фото маркировки</li></ul>
+      </div>
+      <div class="фт-связка" aria-hidden="true"></div>
+      <div class="фт-звено">
+        <button type="button" class="фт-нода" data-звено="1" aria-pressed="true"><b>Замес №82</b>Сухари сливочные 300&nbsp;г<br>10.12.2026, смена 1</button>
+        <ul class="фт-бумаги"><li class="есть"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 19h16M6 15l4-4 3 3 5-6"/>
+</svg>Журналы температур</li><li class="есть"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3z"/>
+</svg>Санитария смены</li></ul>
+      </div>
+      <div class="фт-связка" aria-hidden="true"></div>
+      <div class="фт-звено">
+        <button type="button" class="фт-нода" data-звено="2" aria-pressed="false"><b>Отгрузка в X5 / Магнит</b>1&nbsp;000 пачек<br>12.12.2026</button>
+        <ul class="фт-бумаги"><li class="есть"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="8" width="13" height="11" rx="1.5"/>
+  <path d="M16 12h3l2.5 3v4H16"/>
+  <circle cx="8" cy="20" r="1.3"/>
+  <circle cx="18" cy="20" r="1.3"/>
+</svg>ТТН на отгрузку</li></ul>
+      </div>
+    </div>
+    <button type="button" class="фт-досье" id="фт-досье"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+</svg><span><b id="фт-досье-имя">PDF-досье по замесу №82</b><span id="фт-досье-что">5 документов в одном файле</span></span><span class="фт-взять">Скачать пример</span></button>
+    <p class="фт-сноска">Учебный пример: партии, даты и получатели условные.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var граф = document.getElementById("фт-граф"), поле = document.getElementById("фт-номер-партии");
+  var ответ = document.getElementById("фт-ответ"), имя = document.getElementById("фт-досье-имя"), что = document.getElementById("фт-досье-что");
+  var ноды = [].slice.call(граф.querySelectorAll(".фт-нода")), бумаги = [].slice.call(граф.querySelectorAll(".фт-бумаги li"));
+  var звенья = [
+    { номер: "№14", имя: "PDF-досье по сырью №14", слова: "Сырье №14: видно, в какой замес ушло и куда отгружено." },
+    { номер: "№82", имя: "PDF-досье по замесу №82", слова: "Замес №82: видно, из какого сырья сделан и куда отгружен." },
+    { номер: "Отгрузка", имя: "PDF-досье по отгрузке", слова: "Отгрузка: видны замес и сырье, из которого он сделан." }
+  ];
+  document.getElementById("фт-досье").addEventListener("click", function () { document.getElementById("фт-пример").click(); });
+  var ход = [];
+  function собрать(н) {
+    ход.forEach(clearTimeout); ход = [];
+    ноды.forEach(function (к, i) { к.setAttribute("aria-pressed", i === н ? "true" : "false"); });
+    граф.classList.remove("готов");
+    бумаги.forEach(function (б) { б.classList.remove("есть"); });
+    имя.textContent = звенья[н].имя; что.textContent = "Собираем документы…"; ответ.textContent = звенья[н].слова;
+    var шаг = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 160;
+    бумаги.forEach(function (б, i) { ход.push(setTimeout(function () { б.classList.add("есть"); }, шаг * (i + 1))); });
+    ход.push(setTimeout(function () { граф.classList.add("готов"); что.textContent = "5 документов в одном файле"; }, шаг * (бумаги.length + 1)));
+  }
+  ноды.forEach(function (к, i) { к.addEventListener("click", function () { поле.value = звенья[i].номер; собрать(i); }); });
+  document.getElementById("фт-поиск").addEventListener("submit", function (е) {
+    е.preventDefault();
+    var ч = поле.value.replace(/\D/g, "");
+    if (ч === "14") { собрать(0); } else if (ч === "82") { собрать(1); } else if (/отгр/i.test(поле.value)) { собрать(2); }
+    else { ответ.textContent = "В учебном примере есть партии 14 и 82. Введите один из этих номеров."; }
+  });
+})();
+</script>
+</section>
+<section class="блок блок--что-получите светлый" id="экран-05" data-тип="что-получите" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-тёмный-фон)"></div><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-фон-2, var(--цвет-фон))"></div>
+<div class="блок__внутри">
+  <h2>Преимущества для разных ролей</h2>
+  <div class="фт-вкладки" role="tablist" aria-label="Роли">
+    <button type="button" class="фт-вкладка" role="tab" id="фт-т1" aria-controls="фт-р1" aria-selected="true">Для собственника</button>
+    <button type="button" class="фт-вкладка" role="tab" id="фт-т2" aria-controls="фт-р2" aria-selected="false" tabindex="-1">Для директора по качеству</button>
+    <button type="button" class="фт-вкладка" role="tab" id="фт-т3" aria-controls="фт-р3" aria-selected="false" tabindex="-1">Для сотрудников цеха</button>
+  </div>
+  <div class="фт-роль" role="tabpanel" id="фт-р1" aria-labelledby="фт-т1">
+    <ul class="фт-польза">
+      <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 19h16M6 15l4-4 3 3 5-6"/>
+</svg><span>Прозрачный управленческий учет</span></li>
+      <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+  <circle cx="12" cy="12" r="3"/>
+</svg><span>Контроль списаний сырья</span></li>
+      <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3z"/>
+</svg><span>Защита от штрафов и блокировок поставок со&nbsp;стороны сетей</span></li>
+    </ul>
+    <div class="фт-лист" aria-hidden="true"><b>Сколько заработали на партии</b>
+      <span class="фт-стр">Сухари сливочные 300&nbsp;г <i>+17&nbsp;000&nbsp;₽</i></span>
+      <span class="фт-стр">Сухари с изюмом 250&nbsp;г <i>+11&nbsp;000&nbsp;₽</i></span>
+      <span class="фт-стр фт-стр--минус">Сухари с маком 250&nbsp;г <i>−1&nbsp;500&nbsp;₽</i></span>
+      <span class="фт-стр фт-стр--зов">Итого <i>+26&nbsp;500&nbsp;₽</i></span>
+      <small>Данные учебные</small>
+    </div>
+  </div>
+  <div class="фт-роль" role="tabpanel" id="фт-р2" aria-labelledby="фт-т2" hidden>
+    <ul class="фт-польза">
+      <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>
+</svg><span>Никаких журналов «задним числом»</span></li>
+      <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 7v5l3.5 2"/>
+</svg><span>Автоматические напоминания персоналу</span></li>
+      <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+</svg><span>Готовая база доказательств для ХАССП и аудиторов</span></li>
+    </ul>
+    <div class="фт-лист" aria-hidden="true"><b>Журнал температур, смена 1</b>
+      <span class="фт-стр">08:10 Выпечка <i>214&nbsp;°C ✓</i></span>
+      <span class="фт-стр">09:40 Охлаждение <i>24&nbsp;°C ✓</i></span>
+      <span class="фт-стр фт-стр--зов">10:10 Пора сделать замер <i>напомнили пекарю</i></span>
+      <small>Данные учебные</small>
+    </div>
+  </div>
+  <div class="фт-роль" role="tabpanel" id="фт-р3" aria-labelledby="фт-т3" hidden>
+    <ul class="фт-польза">
+      <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>
+</svg><span>Простой интерфейс на планшете или смартфоне</span></li>
+      <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="4" width="18" height="16" rx="2"/>
+  <circle cx="8" cy="9" r="1.5"/>
+  <path d="M21 16l-5-5-8 8"/>
+</svg><span>С крупными кнопками и фотоинструкциями</span></li>
+      <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 7v5l3.5 2"/>
+</svg><span>Обучение занимает 15 минут</span></li>
+    </ul>
+    <div class="фт-лист фт-лист--цех" aria-hidden="true"><b>Что делаем?</b>
+      <span class="фт-палец"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 12.5V4h8.5L21 13.5 13.5 21 4 11.5"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/>
+</svg>Принять сырье</span>
+      <span class="фт-палец"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 19h16M6 15l4-4 3 3 5-6"/>
+</svg>Записать замер</span>
+      <span class="фт-палец"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="4" width="18" height="16" rx="2"/>
+  <circle cx="8" cy="9" r="1.5"/>
+  <path d="M21 16l-5-5-8 8"/>
+</svg>Фотоинструкция</span>
+      <span class="фт-палец фт-палец--да">Закрыть смену</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var вкладки = [].slice.call(document.querySelectorAll("#экран-05 .фт-вкладка"));
+  function открыть(н, фокус) {
+    вкладки.forEach(function (в, i) {
+      var да = i === н;
+      в.setAttribute("aria-selected", да ? "true" : "false"); в.tabIndex = да ? 0 : -1;
+      document.getElementById(в.getAttribute("aria-controls")).hidden = !да;
+    });
+    if (фокус) { вкладки[н].focus(); }
+  }
+  вкладки.forEach(function (в, i) {
+    в.addEventListener("click", function () { открыть(i); });
+    в.addEventListener("keydown", function (е) {
+      if (е.key === "ArrowRight" || е.key === "ArrowDown") { е.preventDefault(); открыть((i + 1) % вкладки.length, true); }
+      if (е.key === "ArrowLeft" || е.key === "ArrowUp") { е.preventDefault(); открыть((i + вкладки.length - 1) % вкладки.length, true); }
+    });
+  });
+})();
+</script>
+</section>
+<section class="блок блок--условия светлый второй" id="экран-06" data-тип="условия" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-фон)"></div><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-тёмный-фон)"></div>
+<div class="блок__внутри">
+  <h2>Запуск на вашем производстве за&nbsp;14&nbsp;дней без остановки цеха</h2>
+  <div class="фт-дни" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+  <div class="фт-две">
+    <div>
+      <h3>Поддержка интеграций</h3>
+      <p>Обмен данными с 1С (перенос номенклатуры, остатков и отгрузок), работа с ФГИС «Меркурий» и «Честным&nbsp;ЗНАКом», подключение любых термопринтеров этикеток.</p>
+      <ul class="фт-имена" aria-hidden="true"><li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 6h5M13 6h7M4 12h11M19 12h1M4 18h4M12 18h8"/>
+  <circle cx="10.5" cy="6" r="1.6"/>
+  <circle cx="16" cy="12" r="1.6"/>
+  <circle cx="8" cy="18" r="1.6"/>
+</svg>1С</li><li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3z"/>
+</svg>ФГИС «Меркурий»</li><li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M8 12.5l2.5 2.5L16 9.5"/>
+</svg>«Честный ЗНАК»</li><li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 12.5V4h8.5L21 13.5 13.5 21 4 11.5"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/>
+</svg>Термопринтеры</li></ul>
+    </div>
+    <div>
+      <h3>Формат запуска</h3>
+      <p>Помогаем оцифровать ваши технологические карты, настроить справочники критических контрольных точек (ККТ) и обучить мастеров смен.</p>
+      <ul class="фт-дела" aria-hidden="true"><li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 3h7l5 5v13H7z"/>
+  <path d="M14 3v5h5M10 13h5M10 17h5"/>
+</svg>Технологические карты</li><li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 6h5M13 6h7M4 12h11M19 12h1M4 18h4M12 18h8"/>
+  <circle cx="10.5" cy="6" r="1.6"/>
+  <circle cx="16" cy="12" r="1.6"/>
+  <circle cx="8" cy="18" r="1.6"/>
+</svg>Справочники ККТ</li><li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="9" cy="8" r="3.5"/>
+  <circle cx="17" cy="9" r="2.5"/>
+  <path d="M3 20a6 6 0 0 1 12 0M15 20a4 4 0 0 1 6 0"/>
+</svg>Обучение мастеров смен</li></ul>
+    </div>
+  </div>
+</div>
+</section>
+<a id="экран-контакты" aria-hidden="true"></a>
+<section class="блок блок--финал блок--громко тёмный" id="экран-07" data-тип="финал" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-фон-2, var(--цвет-фон))"></div>
+<div class="блок__внутри">
+  <div class="фт-две">
+    <div>
+      <h2>Посмотрите, как FoodTraQ&nbsp;360 ляжет на процессы вашего производства</h2>
+      <p class="фт-оффер">Проведем бесплатный разбор ваших текущих журналов ХАССП и учета партий, покажем систему вживую и рассчитаем стоимость внедрения под ваш масштаб.</p>
+      <p class="фт-прямо"><a href="tel:+79166800224"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>
+</svg>+7 916 680 02 24</a><a href="mailto:gm@polyanitsa.com"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="5" width="18" height="14" rx="2"/>
+  <path d="M3 7l9 6 9-6"/>
+</svg>gm@polyanitsa.com</a></p>
+    </div>
+    <form class="фт-заявка" id="фт-заявка">
+      <fieldset><legend>Сотрудников в цеху</legend>
+        <div class="фт-выбор"><label><input type="radio" name="люди" value="до 20" checked>до 20</label><label><input type="radio" name="люди" value="20–100">20–100</label><label><input type="radio" name="люди" value="больше 100">больше 100</label></div>
+      </fieldset>
+      <label><span class="фт-бег"><span>Партий за смену</span><output id="фт-партий">12</output></span><input type="range" name="партии" min="1" max="60" value="12"></label>
+      <fieldset><legend>Поставляете в торговые сети?</legend>
+        <div class="фт-выбор фт-выбор--два"><label><input type="radio" name="сети" value="да" checked>Да</label><label><input type="radio" name="сети" value="пока планируем">Пока планируем</label></div>
+      </fieldset>
+      <div class="фт-поля">
+        <label>Как к вам обращаться<input class="фт-поле" name="имя" required autocomplete="name"></label>
+        <label>Телефон или почта<input class="фт-поле" name="контакт" required></label>
+      </div>
+      <button type="submit" class="кнопка кнопка--главная">Записаться на демонстрацию системы</button>
+      <p>Заявка откроется готовым письмом в вашей почте. Сайт ваши данные не хранит.</p>
+    </form>
+  </div>
+  <div class="фт-низ"><figure class="фото фт-знак"><img src="img/logo-tyomnyy.svg" width="769" height="160" alt="FoodTraQ 360" loading="lazy" decoding="async"></figure><span>Прослеживаемость партий, ХАССП и управленческий учет для пищевых производств</span></div>
+</div>
+<script>
+(function () {
+  var ф = document.getElementById("фт-заявка"), число = document.getElementById("фт-партий"), бегунок = ф.querySelector('input[type="range"]');
+  var экран = document.getElementById("экран-07");
+  function полоса() { экран.classList.toggle("на-форме", экран.getBoundingClientRect().top < innerHeight * .7); }
+  addEventListener("scroll", полоса, { passive: true }); addEventListener("resize", полоса); полоса();
+  бегунок.addEventListener("input", function () { число.textContent = бегунок.value; });
+  ф.addEventListener("submit", function (е) {
+    е.preventDefault();
+    var д = new FormData(ф);
+    var письмо = ["Здравствуйте! Хочу записаться на демонстрацию FoodTraQ 360.", "", "Имя: " + д.get("имя"), "Связь: " + д.get("контакт"), "Сотрудников в цеху: " + д.get("люди"), "Партий за смену: " + д.get("партии"), "Поставляем в торговые сети: " + д.get("сети")].join("\r\n");
+    location.href = "mailto:gm@polyanitsa.com?subject=" + encodeURIComponent("Демонстрация FoodTraQ 360") + "&body=" + encodeURIComponent(письмо);
+  });
+})();
+</script>
+</section>
+<div class="липкая-кнопка"><a class="кнопка кнопка--главная" href="#экран-контакты">Записаться на демонстрацию системы</a></div>
+<script>
+(function () {
+  var СПИТ = "главная-на-виду";                       // класс на body; правило сна — в стилях
+  var кнопка = document.querySelector(".первый-экран__действие .кнопка--главная");
+  if (!кнопка || !window.IntersectionObserver) { return; }
+
+  function пометить(на_виду) { document.body.classList.toggle(СПИТ, !!на_виду); }
+
+  var б = кнопка.getBoundingClientRect();
+  пометить(б.bottom > 0 && б.top < (window.innerHeight || 0));
+
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { document.body.classList.add("панель-с-переходом"); });
+  });
+
+  new IntersectionObserver(function (записи) {
+    пометить(записи[записи.length - 1].isIntersecting);
+  }, { threshold: 0 }).observe(кнопка);
+})();
+</script>
+</body>
+</html>
