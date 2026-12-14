@@ -144,7 +144,7 @@
   document.getElementById("фт-пример").addEventListener("click", function () { окно.showModal(); });
   окно.querySelector(".фт-закрыть").addEventListener("click", function () { окно.close(); });
   окно.addEventListener("click", function (е) { if (е.target === окно) { окно.close(); } });
-  окно.querySelector("form").addEventListener("submit", function () { window.open("img/primer-otcheta-po-partii.pdf", "_blank"); });
+  окно.querySelector("form").addEventListener("submit", function () { window.open("img/primer-dosye-partii-gp.pdf", "_blank"); });
 })();
 </script>
 </section>
@@ -267,7 +267,7 @@
       </div>
       <div class="фт-связка" aria-hidden="true"></div>
       <div class="фт-звено">
-        <button type="button" class="фт-нода" data-звено="2" aria-pressed="false"><b>Отгрузка в X5 / Магнит</b>1&nbsp;000 пачек<br>12.12.2026</button>
+        <button type="button" class="фт-нода" data-звено="2" aria-pressed="false"><b>Отгрузка в Сеть 1, Сеть 2</b>1&nbsp;000 пачек<br>12.12.2026</button>
         <ul class="фт-бумаги"><li class="есть"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <rect x="3" y="8" width="13" height="11" rx="1.5"/>
   <path d="M16 12h3l2.5 3v4H16"/>
@@ -314,7 +314,7 @@
 })();
 </script>
 </section>
-<section class="блок блок--что-получите светлый" id="экран-05" data-тип="что-получите" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-тёмный-фон)"></div><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-фон-2, var(--цвет-фон))"></div>
+<section class="блок блок--что-получите светлый" id="экран-05" data-тип="что-получите" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-тёмный-фон)"></div><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-тёмный-фон)"></div>
 <div class="блок__внутри">
   <h2>Преимущества для разных ролей</h2>
   <div class="фт-вкладки" role="tablist" aria-label="Роли">
@@ -416,7 +416,68 @@
 })();
 </script>
 </section>
-<section class="блок блок--условия светлый второй" id="экран-06" data-тип="условия" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-фон)"></div><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-тёмный-фон)"></div>
+<section class="блок блок--что-получите тёмный" id="экран-06" data-тип="что-получите" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-фон)"></div><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-фон-2, var(--цвет-фон))"></div>
+<div class="блок__внутри">
+  <h2>Модули FoodTraQ&nbsp;360</h2>
+  <p class="фт-лид">Все модули работают на&nbsp;общих справочниках и&nbsp;одной базе партий: запись, сделанная в&nbsp;цеху, сразу видна в&nbsp;учете, журналах и&nbsp;отчетах.</p>
+  <h3 class="фт-группа">Основные модули</h3>
+  <ul class="фт-сетка">
+    <li class="фт-карта"><span class="фт-знак"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>
+</svg></span><h4>Склад и&nbsp;входной контроль</h4><p>Приемка сырья и&nbsp;упаковки, бирки, передача в&nbsp;производство, списания и&nbsp;инвентаризация, журналы входного контроля.</p></li>
+    <li class="фт-карта"><span class="фт-знак"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 6h5M13 6h7M4 12h11M19 12h1M4 18h4M12 18h8"/>
+  <circle cx="10.5" cy="6" r="1.6"/>
+  <circle cx="16" cy="12" r="1.6"/>
+  <circle cx="8" cy="18" r="1.6"/>
+</svg></span><h4>Производство</h4><p>Задания на&nbsp;смену, замесы со&nbsp;списанием сырья по&nbsp;рецептуре по&nbsp;FIFO, выпуск полуфабриката, брак с&nbsp;указанием, куда он&nbsp;ушел.</p></li>
+    <li class="фт-карта"><span class="фт-знак"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 12.5V4h8.5L21 13.5 13.5 21 4 11.5"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/>
+</svg></span><h4>Упаковка и&nbsp;выпуск готовой продукции</h4><p>Выпуск ГП, потери против плана, приемка по&nbsp;качеству, себестоимость партии.</p></li>
+    <li class="фт-карта"><span class="фт-знак"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="8" width="13" height="11" rx="1.5"/>
+  <path d="M16 12h3l2.5 3v4H16"/>
+  <circle cx="8" cy="20" r="1.3"/>
+  <circle cx="18" cy="20" r="1.3"/>
+</svg></span><h4>Отгрузка и&nbsp;логистика</h4><p>Отгрузки клиентам и&nbsp;в&nbsp;распределительные центры, рейсы, удостоверения качества, валовая прибыль, «Кому ушла партия».</p></li>
+    <li class="фт-карта"><span class="фт-знак"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M8 12.5l2.5 2.5L16 9.5"/>
+</svg></span><h4>Отчет смены и&nbsp;ХАССП</h4><p>Допуск персонала, санитарный осмотр, контроль ОППУ, температура и&nbsp;влажность, вредители; журналы с&nbsp;печатью и&nbsp;выгрузкой в&nbsp;Excel.</p></li>
+    <li class="фт-карта"><span class="фт-знак"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 5h2l2.5 11h11L21 8H7"/>
+  <circle cx="9" cy="20" r="1"/>
+  <circle cx="17" cy="20" r="1"/>
+</svg></span><h4>Отходы</h4><p>Учет отходов в&nbsp;тоннах по&nbsp;действующему порядку Минприроды.</p></li>
+    <li class="фт-карта"><span class="фт-знак"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.5-2.5z"/>
+</svg></span><h4>Ремонтно-механическая служба</h4><p>График ППР, поверка средств измерения, учет инструмента.</p></li>
+    <li class="фт-карта"><span class="фт-знак"><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>
+</svg></span><h4>Справочники</h4><p>Единые для&nbsp;всех модулей: сырье, рецептуры, продукция, поставщики, клиенты.</p></li>
+  </ul>
+  <h3 class="фт-группа">Дополнительные возможности</h3>
+  <ul class="фт-доп">
+    <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+</svg><h4>Хранилище документов</h4><p>Процедуры, формы, документы ХАССП, технологические карты, декларации и&nbsp;ТУ в&nbsp;одном реестре, с&nbsp;актуальной версией и&nbsp;датой пересмотра.</p></li>
+    <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3z"/>
+</svg><h4>Пожарная безопасность</h4><p>Инструкции, приказы и&nbsp;журналы в&nbsp;своем разделе хранилища, со&nbsp;сроками пересмотра.</p></li>
+    <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="9" cy="8" r="3.5"/>
+  <circle cx="17" cy="9" r="2.5"/>
+  <path d="M3 20a6 6 0 0 1 12 0M15 20a4 4 0 0 1 6 0"/>
+</svg><h4>Охрана труда</h4><p>Инструкции, программы инструктажей и&nbsp;документы об&nbsp;обучении сотрудников.</p></li>
+    <li><svg class="иконка" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="5" y="11" width="14" height="10" rx="2"/>
+  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+</svg><h4>Промышленная безопасность</h4><p>Документы по&nbsp;опасному оборудованию и&nbsp;газовому хозяйству в&nbsp;одном разделе.</p></li>
+  </ul>
+</div>
+</section>
+<section class="блок блок--условия светлый второй" id="экран-07" data-тип="условия" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-тёмный-фон)"></div><div class="стык стык--низ" aria-hidden="true" style="--стык-сосед: var(--цвет-тёмный-фон)"></div>
 <div class="блок__внутри">
   <h2>Запуск на вашем производстве за&nbsp;14&nbsp;дней без остановки цеха</h2>
   <div class="фт-дни" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
@@ -460,7 +521,7 @@
 </div>
 </section>
 <a id="экран-контакты" aria-hidden="true"></a>
-<section class="блок блок--финал блок--громко тёмный" id="экран-07" data-тип="финал" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-фон-2, var(--цвет-фон))"></div>
+<section class="блок блок--финал блок--громко тёмный" id="экран-08" data-тип="финал" data-вёрстка="своя"><div class="стык стык--верх" aria-hidden="true" style="--стык-сосед: var(--цвет-фон-2, var(--цвет-фон))"></div>
 <div class="блок__внутри">
   <div class="фт-две">
     <div>
@@ -475,11 +536,14 @@
     </div>
     <form class="фт-заявка" id="фт-заявка">
       <fieldset><legend>Сотрудников в цеху</legend>
-        <div class="фт-выбор"><label><input type="radio" name="люди" value="до 20" checked>до 20</label><label><input type="radio" name="люди" value="20–100">20–100</label><label><input type="radio" name="люди" value="больше 100">больше 100</label></div>
+        <div class="фт-выбор"><label><input type="radio" name="люди" value="до 10" checked>до 10</label><label><input type="radio" name="люди" value="10–30">10–30</label><label><input type="radio" name="люди" value="свыше 30">свыше 30</label></div>
+      </fieldset>
+      <fieldset><legend>Сколько видов продукции выпускаете (SKU)</legend>
+        <div class="фт-выбор"><label><input type="radio" name="sku" value="до 10" checked>до 10</label><label><input type="radio" name="sku" value="10–30">10–30</label><label><input type="radio" name="sku" value="свыше 30">свыше 30</label></div>
       </fieldset>
       <label><span class="фт-бег"><span>Партий за смену</span><output id="фт-партий">12</output></span><input type="range" name="партии" min="1" max="60" value="12"></label>
-      <fieldset><legend>Поставляете в торговые сети?</legend>
-        <div class="фт-выбор фт-выбор--два"><label><input type="radio" name="сети" value="да" checked>Да</label><label><input type="radio" name="сети" value="пока планируем">Пока планируем</label></div>
+      <fieldset><legend>В скольких торговых сетях проходите аудит</legend>
+        <div class="фт-выбор фт-выбор--четыре"><label><input type="radio" name="сети" value="пока ни в одной">пока ни в&nbsp;одной</label><label><input type="radio" name="сети" value="1" checked>1</label><label><input type="radio" name="сети" value="2–3">2–3</label><label><input type="radio" name="сети" value="4 и больше">4 и&nbsp;больше</label></div>
       </fieldset>
       <div class="фт-поля">
         <label>Как к вам обращаться<input class="фт-поле" name="имя" required autocomplete="name"></label>
@@ -494,14 +558,14 @@
 <script>
 (function () {
   var ф = document.getElementById("фт-заявка"), число = document.getElementById("фт-партий"), бегунок = ф.querySelector('input[type="range"]');
-  var экран = document.getElementById("экран-07");
+  var экран = document.getElementById("экран-08");
   function полоса() { экран.classList.toggle("на-форме", экран.getBoundingClientRect().top < innerHeight * .7); }
   addEventListener("scroll", полоса, { passive: true }); addEventListener("resize", полоса); полоса();
   бегунок.addEventListener("input", function () { число.textContent = бегунок.value; });
   ф.addEventListener("submit", function (е) {
     е.preventDefault();
     var д = new FormData(ф);
-    var письмо = ["Здравствуйте! Хочу записаться на демонстрацию FoodTraQ 360.", "", "Имя: " + д.get("имя"), "Связь: " + д.get("контакт"), "Сотрудников в цеху: " + д.get("люди"), "Партий за смену: " + д.get("партии"), "Поставляем в торговые сети: " + д.get("сети")].join("\r\n");
+    var письмо = ["Здравствуйте! Хочу записаться на демонстрацию FoodTraQ 360.", "", "Имя: " + д.get("имя"), "Связь: " + д.get("контакт"), "Сотрудников в цеху: " + д.get("люди"), "Видов продукции (SKU): " + д.get("sku"), "Партий за смену: " + д.get("партии"), "Сетей, в которых проходим аудит: " + д.get("сети")].join("\r\n");
     location.href = "mailto:gm@polyanitsa.com?subject=" + encodeURIComponent("Демонстрация FoodTraQ 360") + "&body=" + encodeURIComponent(письмо);
   });
 })();
