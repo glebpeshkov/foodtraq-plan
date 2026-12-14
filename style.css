@@ -1871,6 +1871,11 @@ h2 .хвост-акцент { display: block; font-weight: 600; font-size: .6em;
   #экран-03 .фт-ярлык .фт-штрих { width: 130px; height: 62px; }
   #экран-03 .фт-полоса { position: relative; flex: 1; height: 10px; border-radius: 9em; overflow: hidden; background: var(--цвет-линия); }
   #экран-03 .фт-полоса::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--доля); border-radius: 9em; background: var(--цвет-тёплый); }
+  #экран-03 .фт-шаг__вид > b small { display: block; margin-top: 2px; font: 500 var(--кегль-мелкий)/1.35 var(--шрифт-текста); color: var(--цвет-текст-мягкий); }
+  #экран-03 .фт-шапка { display: flex; justify-content: space-between; gap: 12px; padding: 0 14px; font-size: var(--кегль-мелкий); font-weight: 600; color: var(--цвет-текст-мягкий); }
+  #экран-03 .фт-ряд i, #экран-03 .фт-шапка i { font-variant-numeric: tabular-nums; }
+  #экран-03 .фт-шапка i { font-style: normal; }
+  #экран-03 .фт-ряд--доход { background: none; border: 1px solid var(--цвет-линия); }
   #экран-03 .фт-сноска { margin: 26px 0 0; text-align: center; font-size: var(--кегль-мелкий); color: var(--цвет-текст-мягкий); }
   #экран-03 .стык--низ { display: none; }
   @media (max-width: 899px) {
@@ -1882,6 +1887,13 @@ h2 .хвост-акцент { display: block; font-weight: 600; font-size: .6em;
     #экран-03 .фт-тройка { grid-template-columns: 1fr 1fr; }
     #экран-03 .фт-тройка .фт-клетка:first-child { grid-column: 1 / -1; }
     #экран-03 .фт-ярлык { grid-template-columns: 1fr; }
+    #экран-03 .фт-ряд i { white-space: normal; }
+    #экран-03 .фт-шаг__вид { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 359px) {
+    #экран-03 .фт-шаг .фт-шаг__вид, #экран-03 .фт-шаг:nth-child(even) .фт-шаг__вид { padding: 10px; }
+    #экран-03 .фт-ряд { gap: 8px; padding: 9px 10px; }
+    #экран-03 .фт-ряд i { overflow-wrap: anywhere; }
   }
 
 /* экран 04 */
